@@ -1,32 +1,71 @@
 # Pokédex
 
-A modern Pokédex built with **React + TypeScript + Vite**, using data from the [PokéAPI](https://pokeapi.co/).
+A Pokédex web app built with **React + TypeScript**, using data from the [PokéAPI](https://pokeapi.co/).
+
+🔗 **Live:** https://leonardocigalotti.github.io/pokedex/
 
 ## Features
 
-- Search by name or number, with autocomplete and typo correction ("charmader" → Charmander)
-- Browse the National Pokédex or each generation's regional Pokédex (Kanto, Johto, … Paldea), each with its own numbering
-- Filter by up to two types
-- Click a Pokédex number in the info panel to open that region's Pokédex at that Pokémon
-- English / Portuguese (English by default) and dark mode
-- Details: types, generation and region, base stats, height, weight and gender ratio
-- Shiny toggle, male/female sprites when they differ, and alternate forms (Mega, Gigantamax, regional forms…)
-- Plays the Pokémon's cry
-- Background colors follow the Pokémon's types
+- **Search** by name or number, with autocomplete and typo correction (`charmader` → Charmander)
+- **National and regional Pokédex**: browse the National Dex or each generation's regional Dex (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea), each with its own numbering
+- **Type filter** with up to two types at once
+- **Pokémon details**: types, generation and region, base stats, height, weight and gender ratio
+- **Shiny** sprites, **male/female** sprites when they differ, and **alternate forms** (Mega, Gigantamax, regional forms…)
+- **Cry** button that plays the Pokémon's sound
+- **Pokédex numbers per region**: click one to open that region's Pokédex at that Pokémon
+- Background colors change with the Pokémon's types
+- **English / Portuguese** (English by default) and **dark mode**
+- Works on desktop and mobile
 
-## Running
+## Tech
+
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [PokéAPI](https://pokeapi.co/)
+- GitHub Actions + GitHub Pages for deploy
+
+## Running locally
+
+Requires [Node.js](https://nodejs.org/) 24 or newer.
 
 ```bash
+git clone https://github.com/LeonardoCigalotti/pokedex.git
+cd pokedex
 npm install
-npm run dev     # development server at http://localhost:5173
-npm test        # search tests
-npm run build   # production build in dist/
+npm run dev
 ```
 
-## Structure
+Then open http://localhost:5173.
 
-- `src/api.ts` – PokéAPI requests and data types
-- `src/search.ts` – name normalization and fuzzy search
-- `src/constants.ts` – types, generations and regional Pokédexes
-- `src/components/` – `SearchBar`, `Viewer` (selected Pokémon), `Browser` (filters + grid), `TypeBadge`
-- `src/styles.css` – all styles
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm test` | Runs the search tests |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site locally |
+
+## Project structure
+
+```
+src/
+├── App.tsx              # app state, data loading and layout
+├── api.ts               # PokéAPI requests and data types
+├── search.ts            # name normalization and fuzzy search
+├── search.test.ts       # search tests
+├── constants.ts         # types, generations and regional Pokédex
+├── i18n.ts              # English / Portuguese texts
+├── styles.css           # all styles (light and dark)
+└── components/
+    ├── Viewer.tsx       # selected Pokémon (the Pokédex device)
+    ├── Browser.tsx      # search, filters and Pokémon grid
+    ├── SearchBar.tsx    # search with autocomplete
+    └── TypeBadge.tsx    # type label
+```
+
+## Deploy
+
+Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
+
+---
+
+Pokémon and Pokémon names are trademarks of Nintendo, Game Freak and The Pokémon Company. This is a fan project, not affiliated with them.
