@@ -1,64 +1,32 @@
-# Simple Pokédex
+# Pokédex
 
-![Pokédex Preview](./images/pokedex-preview.png)
-
-This is a project for a simple Pokédex developed in JavaScript. The goal is to provide a basic interface for querying information about Pokémon using the [PokeAPI](https://pokeapi.co/).
+A modern Pokédex built with **React + TypeScript + Vite**, using data from the [PokéAPI](https://pokeapi.co/).
 
 ## Features
 
-- **Pokémon Search:** Allows searching for information about a specific Pokémon by its ID or name.
-- **Data Display:** Shows details such as name, number, types, height, weight, and basic statistics (HP, attack, defense, etc.).
-- **Images:** Displays images of Pokémon in different forms (normal and shiny) based on gender.
-- **Background Change:** The background of the Pokédex changes according to the Pokémon's primary type (e.g., air, water, light, night).
-- **Navigation:** Allows navigating between previous and next Pokémon.
+- Search by name or number, with autocomplete and typo correction ("charmader" → Charmander)
+- Browse the National Pokédex or each generation's regional Pokédex (Kanto, Johto, … Paldea), each with its own numbering
+- Filter by up to two types
+- Click a Pokédex number in the info panel to open that region's Pokédex at that Pokémon
+- English / Portuguese (English by default) and dark mode
+- Details: types, generation and region, base stats, height, weight and gender ratio
+- Shiny toggle, male/female sprites when they differ, and alternate forms (Mega, Gigantamax, regional forms…)
+- Plays the Pokémon's cry
+- Background colors follow the Pokémon's types
 
-## Technologies Used
+## Running
 
-- HTML
-- CSS
-- JavaScript
-- [PokeAPI](https://pokeapi.co/)
+```bash
+npm install
+npm run dev     # development server at http://localhost:5173
+npm test        # search tests
+npm run build   # production build in dist/
+```
 
-## How to Use
+## Structure
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/LeonardoCigalotti/pokedex.git
-   ```
-
-2. **Navigate to the Project Directory:**
-    ```bash
-    cd pokedex
-    ```
-
-3. **Open the File:**
-    ```bash
-      Open the `index.html` file in a browser: The project runs in the browser and does not require a local server.
-    ```
-
-## Project Structure
-
-- **index.html:** HTML structure of the Pokédex.
-- **styles.css:** Styles for the Pokédex.
-- **script.js:** JavaScript logic for searching and displaying Pokémon data.
-
-## Usage Examples
-
-<table>
-  <tr>
-    <td><img src="./images/search-id-name.png" alt="Search by ID or Name" width="200"></td>
-    <td><strong>Search for a Pokémon:</strong> Enter the name or ID of the Pokémon in the search field and press Enter to load the information.</td>
-  </tr>
-  <tr>
-    <td><img src="./images/buttons-next-prev.png" alt="Buttons next and previous" width="200"></td>
-    <td><strong>Navigate between Pokémon:</strong> Use the next and previous buttons to navigate between Pokémon.</td>
-  </tr>
-  <tr>
-    <td><img src="./images/shiny-form.png" alt="Shiny form button" width="200"></td>
-    <td><strong>Shiny Form:</strong> If available, you can toggle between the normal and shiny image of the Pokémon.</td>
-  </tr>
-  <tr>
-    <td><img src="./images/female-male-button.png" alt="Female and male button" width="200"></td>
-    <td><strong>Change Gender:</strong> If available, you can toggle between the male and female image of the Pokémon.</td>
-  </tr>
-</table>
+- `src/api.ts` – PokéAPI requests and data types
+- `src/search.ts` – name normalization and fuzzy search
+- `src/constants.ts` – types, generations and regional Pokédexes
+- `src/components/` – `SearchBar`, `Viewer` (selected Pokémon), `Browser` (filters + grid), `TypeBadge`
+- `src/styles.css` – all styles
